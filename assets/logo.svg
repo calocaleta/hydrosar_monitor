@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="waterGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00bcd4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0097a7;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="radarGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ff5252;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#e9ecef" stroke-width="2"/>
+
+  <!-- City silhouette (buildings) -->
+  <rect x="15" y="60" width="8" height="25" fill="#607d8b" opacity="0.7"/>
+  <rect x="25" y="55" width="6" height="30" fill="#607d8b" opacity="0.7"/>
+  <rect x="33" y="58" width="7" height="27" fill="#607d8b" opacity="0.7"/>
+  <rect x="42" y="52" width="9" height="33" fill="#607d8b" opacity="0.7"/>
+  <rect x="53" y="56" width="6" height="29" fill="#607d8b" opacity="0.7"/>
+  <rect x="61" y="59" width="8" height="26" fill="#607d8b" opacity="0.7"/>
+  <rect x="71" y="54" width="7" height="31" fill="#607d8b" opacity="0.7"/>
+  <rect x="80" y="61" width="5" height="24" fill="#607d8b" opacity="0.7"/>
+
+  <!-- Flood water (irregular shape) -->
+  <path d="M 12 75 Q 25 70 35 73 T 55 71 T 75 74 T 88 72 L 88 88 L 12 88 Z"
+        fill="url(#waterGradient)" opacity="0.6"/>
+
+  <!-- SAR radar waves (concentric arcs) -->
+  <path d="M 20 30 A 30 30 0 0 1 80 30"
+        stroke="url(#radarGradient)" stroke-width="2" fill="none" opacity="0.8" filter="url(#glow)"/>
+  <path d="M 25 35 A 25 25 0 0 1 75 35"
+        stroke="url(#radarGradient)" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M 30 40 A 20 20 0 0 1 70 40"
+        stroke="url(#radarGradient)" stroke-width="1" fill="none" opacity="0.4"/>
+
+  <!-- Radar origin point -->
+  <circle cx="50" cy="25" r="3" fill="url(#radarGradient)" filter="url(#glow)"/>
+
+  <!-- Data points/pixels (representing SAR detection) -->
+  <rect x="22" y="72" width="2" height="2" fill="#00bcd4" opacity="0.9"/>
+  <rect x="28" y="70" width="2" height="2" fill="#00bcd4" opacity="0.7"/>
+  <rect x="36" y="73" width="2" height="2" fill="#00bcd4" opacity="0.8"/>
+  <rect x="44" y="71" width="2" height="2" fill="#00bcd4" opacity="0.6"/>
+  <rect x="52" y="72" width="2" height="2" fill="#00bcd4" opacity="0.9"/>
+  <rect x="58" y="74" width="2" height="2" fill="#00bcd4" opacity="0.5"/>
+  <rect x="66" y="71" width="2" height="2" fill="#00bcd4" opacity="0.8"/>
+  <rect x="74" y="73" width="2" height="2" fill="#00bcd4" opacity="0.7"/>
+
+  <!-- Memory/timeline indicators (small dots) -->
+  <circle cx="15" cy="15" r="1.5" fill="#ff9800" opacity="0.4"/>
+  <circle cx="25" cy="12" r="1.5" fill="#ff9800" opacity="0.6"/>
+  <circle cx="35" cy="10" r="1.5" fill="#ff9800" opacity="0.8"/>
+  <circle cx="45" cy="8" r="1.5" fill="#ff9800" opacity="1"/>
+  <circle cx="55" cy="10" r="1.5" fill="#ff9800" opacity="0.8"/>
+  <circle cx="65" cy="12" r="1.5" fill="#ff9800" opacity="0.6"/>
+  <circle cx="75" cy="15" r="1.5" fill="#ff9800" opacity="0.4"/>
+  <circle cx="85" cy="18" r="1.5" fill="#ff9800" opacity="0.2"/>
+</svg>

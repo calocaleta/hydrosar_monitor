@@ -1,0 +1,92 @@
+{
+  "city": "Chosica (Distrito de Lurigancho-Chosica)",
+  "province": "Lima",
+  "country": "PE",
+  "notes": "Proyecto Urban Flood Memory - Monitoreo histórico de inundaciones y huaicos en Chosica usando tecnología SAR. Chosica es una zona históricamente afectada por desbordes del Río Rímac y huaicos de quebradas, especialmente durante fenómenos El Niño. Los datos mostrados son simulados pero basados en patrones históricos reales.",
+  "expected_sar_sources": [
+    "Sentinel-1",
+    "ALOS PALSAR"
+  ],
+  "data_period": {
+    "start_year": 2015,
+    "end_year": 2025,
+    "total_months": 120,
+    "demo_events": 22
+  },
+  "flood_detection_parameters": {
+    "min_depth_m": 0.8,
+    "max_depth_m": 4.1,
+    "detection_confidence": "demo_simulation_based_on_historical_patterns"
+  },
+  "infrastructure_categories": {
+    "hospitals": {
+      "count": 12,
+      "vulnerability_priority": "high",
+      "notes": "Incluye Hospital de Apoyo Chosica y centros de salud locales"
+    },
+    "schools": {
+      "count": 12,
+      "vulnerability_priority": "high",
+      "notes": "Instituciones educativas públicas y privadas de Chosica"
+    },
+    "roads": {
+      "count": 10,
+      "vulnerability_priority": "critical",
+      "notes": "Incluye Carretera Central (vía principal Lima-Huancayo) y accesos a quebradas"
+    }
+  },
+  "neighborhoods": {
+    "count": 10,
+    "coverage": "chosica_urban_area",
+    "risk_zones": [
+      "Quebrada Santo Domingo",
+      "Quebrada Pedregal",
+      "Quebrada Carossio",
+      "Ribera del Río Rímac"
+    ]
+  },
+  "historical_context": {
+    "major_events": [
+      "2017-03: Huaico mayor en Quebrada El Pedregal (4.1m profundidad simulada)",
+      "2017-02: Desborde del Río Rímac durante El Niño Costero",
+      "2023-03: Inundación significativa en Quebrada Quirio",
+      "Eventos recurrentes: Temporada de lluvias enero-marzo"
+    ],
+    "climate_patterns": "Afectado principalmente por El Niño/La Niña y temporadas de lluvia intensa en sierra"
+  },
+  "limitations": [
+    "Datos de demostración simulados - no representan inundaciones reales específicas",
+    "Profundidades estimadas mediante algoritmos de prueba basados en patrones históricos",
+    "Cobertura geográfica limitada al área urbana central de Chosica",
+    "Requiere integración con fuentes SAR operacionales y datos hidrológicos reales"
+  ],
+  "next_steps_backend": [
+    "Integración con estaciones hidrométricas del SENAMHI",
+    "Conexión con Sistema de Alerta Temprana de INDECI",
+    "Procesamiento de datos SAR en tiempo real para detección automática",
+    "Correlación con datos pluviométricos de la cuenca del Rímac",
+    "API para alertas automáticas a autoridades locales de Chosica"
+  ],
+  "demo_script_duration_seconds": 90,
+  "target_audience": [
+    "Municipalidad de Lurigancho-Chosica",
+    "INDECI - Oficina Zonal Lima Este",
+    "SENAMHI - Estación Chosica",
+    "Comités de Defensa Civil locales",
+    "Residents and businesses in flood-prone areas"
+  ],
+  "value_proposition": {
+    "weather_independent": "SAR penetra nubes y lluvia - crucial durante huaicos",
+    "24_7_operation": "Monitoreo continuo especialmente en temporada de riesgo",
+    "temporal_analysis": "Memoria histórica de zonas recurrentemente afectadas",
+    "operational_ready": "Diseñado para integración con sistemas de emergencia de Chosica",
+    "early_warning": "Potencial para alertas tempranas basadas en patrones SAR"
+  },
+  "coordinates": {
+    "center": [-76.7097, -11.9444],
+    "bbox": [
+      [-76.7200, -11.9520],
+      [-76.7000, -11.9360]
+    ]
+  }
+}

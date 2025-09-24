@@ -1,0 +1,104 @@
+# Urban Flood Memory - Gitignore
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE and Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# Logs and Temporary Files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.eslintcache
+
+# Runtime and Cache Directories
+.cache/
+.tmp/
+.temp/
+node_modules/
+dist/
+build/
+
+# Environment and Configuration
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+config.local.js
+
+# Server and Development Files
+.python-version
+__pycache__/
+*.py[cod]
+*$py.class
+.coverage
+.pytest_cache/
+
+# Backup Files
+*.bak
+*.backup
+*.old
+*.orig
+*~
+
+# Compressed Files (if accidentally added)
+*.zip
+*.tar.gz
+*.rar
+
+# Documentation Build Files
+docs/_build/
+site/
+
+# Mac specific
+.AppleDouble
+.LSOverride
+
+# Windows specific
+*.cab
+*.msi
+*.msix
+*.msm
+.msp
+
+# Linux specific
+*~
+
+# Temporary HTTP server files
+.http-server-*
+
+# Large data files (uncomment if needed)
+# *.geojson
+# data/*.json
+
+# Personal notes and scratch files
+TODO.md
+NOTES.md
+scratch.*
+
+# Test files
+test-*.html
+debug-*.html
+temp-*.html
+
+# Local server logs
+server.log
+access.log
+error.log

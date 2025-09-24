@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E. Coronel José Joaquín Inclán"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7102, -11.9448]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E.P. San Antonio de Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7068, -11.9445]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Colegio Nacional de Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7095, -11.9455]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E. Los Eucaliptos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7105, -11.9418]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jardín de Niños Santa Rosa"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7088, -11.9442]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E.P. Nuestra Señora del Carmen"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7112, -11.9432]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "CETPRO Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7118, -11.9478]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E. Quebrada Pedregal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7142, -11.9462]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Colegio Parroquial San José"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7085, -11.9438]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E.I. Rayitos de Sol"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7072, -11.9425]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Academia Pre-Universitaria Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7098, -11.9452]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "I.E. Quebrada Santo Domingo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7128, -11.9468]
+      }
+    }
+  ]
+}

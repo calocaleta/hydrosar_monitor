@@ -1,0 +1,135 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Carretera Central (Av. Lima)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7040, -11.9450],
+          [-76.7160, -11.9450]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Av. 28 de Julio"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7100, -11.9430],
+          [-76.7100, -11.9480]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Av. Mariscal Castilla"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7080, -11.9420],
+          [-76.7080, -11.9470]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jr. Ricardo Palma"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7060, -11.9440],
+          [-76.7120, -11.9440]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acceso Quebrada Pedregal"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7140, -11.9450],
+          [-76.7160, -11.9470]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acceso Quebrada Santo Domingo"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7120, -11.9460],
+          [-76.7140, -11.9480]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Av. Los Eucaliptos"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7090, -11.9410],
+          [-76.7110, -11.9430]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Jr. San Antonio"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7050, -11.9435],
+          [-76.7070, -11.9455]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Acceso Zona Industrial"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7110, -11.9470],
+          [-76.7130, -11.9490]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Puente Chosica (sobre Río Rímac)"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [-76.7075, -11.9435],
+          [-76.7085, -11.9445]
+        ]
+      }
+    }
+  ]
+}

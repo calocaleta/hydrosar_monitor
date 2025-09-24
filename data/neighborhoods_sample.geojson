@@ -1,0 +1,165 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro de Chosica"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7120, -11.9430],
+          [-76.7080, -11.9430],
+          [-76.7080, -11.9470],
+          [-76.7120, -11.9470],
+          [-76.7120, -11.9430]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Urbanización Los Eucaliptos"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7120, -11.9400],
+          [-76.7090, -11.9400],
+          [-76.7090, -11.9430],
+          [-76.7120, -11.9430],
+          [-76.7120, -11.9400]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Barrio San Antonio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7080, -11.9430],
+          [-76.7040, -11.9430],
+          [-76.7040, -11.9470],
+          [-76.7080, -11.9470],
+          [-76.7080, -11.9430]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zona Industrial Chosica"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7130, -11.9470],
+          [-76.7100, -11.9470],
+          [-76.7100, -11.9510],
+          [-76.7130, -11.9510],
+          [-76.7130, -11.9470]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Quebrada Santo Domingo"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7140, -11.9450],
+          [-76.7110, -11.9450],
+          [-76.7110, -11.9490],
+          [-76.7140, -11.9490],
+          [-76.7140, -11.9450]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Ribera del Rímac"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7100, -11.9400],
+          [-76.7060, -11.9400],
+          [-76.7060, -11.9440],
+          [-76.7100, -11.9440],
+          [-76.7100, -11.9400]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zona Deportiva"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7080, -11.9460],
+          [-76.7050, -11.9460],
+          [-76.7050, -11.9490],
+          [-76.7080, -11.9490],
+          [-76.7080, -11.9460]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Quebrada Pedregal"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7160, -11.9430],
+          [-76.7130, -11.9430],
+          [-76.7130, -11.9470],
+          [-76.7160, -11.9470],
+          [-76.7160, -11.9430]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Quebrada Carossio"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7170, -11.9460],
+          [-76.7140, -11.9460],
+          [-76.7140, -11.9500],
+          [-76.7170, -11.9500],
+          [-76.7170, -11.9460]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Zona Residencial Norte"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-76.7080, -11.9380],
+          [-76.7040, -11.9380],
+          [-76.7040, -11.9420],
+          [-76.7080, -11.9420],
+          [-76.7080, -11.9380]
+        ]]
+      }
+    }
+  ]
+}

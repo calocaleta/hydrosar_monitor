@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Flood Memory - Chosica | Ciudades con cicatrices invisibles</title>
+    <meta name="description" content="Visor de inundaciones históricas de Chosica usando tecnología SAR. Monitoreo de huaicos y desbordes del Río Rímac en quebradas durante los últimos 10 años.">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin=""/>
+
+    <!-- Leaflet Draw CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"/>
+
+    <!-- Leaflet Geocoder CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <img src="assets/logo.svg" alt="Urban Flood Memory Logo" class="logo">
+                <div class="header-text">
+                    <h1>Urban Flood Memory - Chosica</h1>
+                    <p class="subtitle">Memoria histórica de inundaciones y huaicos</p>
+                </div>
+            </div>
+            <button class="demo-button" id="demoBtn">Demo (90s)</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h3>Controles y Análisis</h3>
+                <button class="sidebar-toggle" id="sidebarToggle">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <!-- Search Card -->
+            <div class="card">
+                <h4>🔍 Búsqueda</h4>
+                <div class="search-section">
+                    <div id="geocoder-container"></div>
+                    <button class="btn btn-secondary" id="useLocationBtn" style="display:none;">
+                        Usar esta ubicación
+                    </button>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="neighborhood-search">
+                    <label for="neighborhoodSelect">Buscar por barrio:</label>
+                    <select id="neighborhoodSelect" class="form-select">
+                        <option value="">Seleccionar barrio...</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Timeline Card -->
+            <div class="card">
+                <h4>⏱️ Timeline</h4>
+                <div class="timeline-controls">
+                    <div class="timeline-mode">
+                        <label class="switch">
+                            <input type="checkbox" id="timelineMode" checked>
+                            <span class="slider"></span>
+                        </label>
+                        <span class="mode-label">Todos con degradado</span>
+                    </div>
+
+                    <div class="month-slider-container">
+                        <label for="monthSlider">Mes seleccionado:</label>
+                        <input type="range" id="monthSlider" class="month-slider" min="0" max="0" value="0">
+                        <span class="current-month" id="currentMonthLabel">Cargando...</span>
+                    </div>
+
+                    <div class="year-chips" id="yearChips"></div>
+                </div>
+            </div>
+
+            <!-- Legend Card -->
+            <div class="card">
+                <h4>🎨 Leyenda Temporal</h4>
+                <div class="legend-content" id="legendContent">
+                    <p class="help-text">Opacidad por recencia temporal</p>
+                    <div class="legend-items" id="legendItems"></div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="card">
+                <h4>📊 Resultados</h4>
+                <div class="results-content">
+                    <div class="result-item">
+                        <span class="result-label">Inundaciones detectadas:</span>
+                        <span class="result-value clickable" id="floodCount" title="Click para resaltar en el mapa">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Hospitales afectados:</span>
+                        <span class="result-value clickable" id="hospitalCount" title="Click para resaltar hospitales afectados">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Colegios afectados:</span>
+                        <span class="result-value clickable" id="schoolCount" title="Click para resaltar colegios afectados">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Carreteras afectadas:</span>
+                        <span class="result-value clickable" id="roadCount" title="Click para resaltar carreteras afectadas">0</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="yearlyChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Card -->
+            <div class="card">
+                <h4>💡 Historia</h4>
+                <div class="story-content">
+                    <p>¿Cuántas veces se inundó tu barrio en 10 años?</p>
+                    <div class="top-neighborhoods" id="topNeighborhoods">
+                        <h5>Top 5 barrios más afectados:</h5>
+                        <ol id="topList"></ol>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button class="btn btn-secondary" id="resetAllBtn">Resetear Todo</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Demo Modal -->
+    <div class="modal" id="demoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Demo Script (90 segundos)</h3>
+                <button class="modal-close" id="demoModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="demo-script">
+                    <h4>🎯 Guión para demostración</h4>
+                    <ol class="demo-steps">
+                        <li><strong>Búsqueda por dirección</strong> - Buscar "Plaza de Armas" → centrar mapa</li>
+                        <li><strong>Crear AOI</strong> - Click "Usar esta ubicación" → genera buffer de 500m automáticamente</li>
+                        <li><strong>Visualización temporal</strong> - Activar "Todos con degradado" → explicar reciente (opaco) vs antiguo (transparente)</li>
+                        <li><strong>Timeline interactivo</strong> - Mover slider a mes de evento significativo → mostrar evolución</li>
+                        <li><strong>Análisis de impacto</strong> - Ver conteo de inundaciones en AOI + hospitales/colegios afectados</li>
+                        <li><strong>Enfoque temporal</strong> - Cambiar a "Solo mes seleccionado" para zoom temporal específico</li>
+                        <li><strong>Análisis por barrio</strong> - Seleccionar barrio → "¿cuántas veces se inundó en 10 años?" + gráfico anual</li>
+                        <li><strong>Impacto final</strong> - Demostrar valor para planeamiento urbano resiliente y priorización de obras</li>
+                    </ol>
+
+                    <div class="demo-value">
+                        <h5>💪 Valor operativo inmediato:</h5>
+                        <ul>
+                            <li>Independiente del clima - SAR penetra nubes y lluvia</li>
+                            <li>Operación 24/7 - funciona día y noche</li>
+                            <li>Análisis temporal - patrón de evolución de inundaciones</li>
+                            <li>Listo para operación - diseñado para gestión real de desastres</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Acerca del Proyecto</h3>
+                <button class="modal-close" id="aboutModalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="about-content">
+                    <h4>Urban Flood Memory</h4>
+                    <p>Sistema de monitoreo de inundaciones urbanas basado en tecnología SAR (Radar de Apertura Sintética) para análisis histórico y gestión preventiva de riesgos.</p>
+
+                    <h5>Limitaciones actuales:</h5>
+                    <ul>
+                        <li>Datos de demostración simulados para propósitos de prototipo</li>
+                        <li>Requiere integración con fuentes SAR reales (Sentinel-1, ALOS PALSAR)</li>
+                        <li>Análisis de profundidad estimado, no medido directamente</li>
+                    </ul>
+
+                    <h5>Próximos pasos:</h5>
+                    <ul>
+                        <li>Integración con APIs de datos SAR en tiempo real</li>
+                        <li>Backend para procesamiento de grandes volúmenes de datos</li>
+                        <li>Alertas automáticas basadas en patrones históricos</li>
+                        <li>Integración con sistemas municipales de emergencia</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript Libraries -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- Leaflet Draw JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+
+    <!-- Leaflet Geocoder JS -->
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+    <!-- Turf.js -->
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

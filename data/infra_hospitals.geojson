@@ -1,0 +1,125 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Hospital de Apoyo de Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7098, -11.9445]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro de Salud Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7105, -11.9452]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Posta Médica San Antonio"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7065, -11.9448]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Clínica Santa Rosa de Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7092, -11.9438]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro Médico Los Eucaliptos"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7108, -11.9415]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Posta de Salud Quebrada Pedregal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7145, -11.9455]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro de Emergencias Chosica"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7085, -11.9440]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Consultorio Médico Rímac"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7078, -11.9420]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Posta Médica Zona Industrial"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7115, -11.9485]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro de Salud Quebrada Santo Domingo"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7125, -11.9465]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Farmacia y Tópico Chosica Centro"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7095, -11.9450]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Centro Médico Familiar Carossio"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-76.7155, -11.9475]
+      }
+    }
+  ]
+}

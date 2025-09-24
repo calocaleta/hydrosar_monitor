@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Flood Memory - Debug</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-item { margin: 10px 0; padding: 10px; border-left: 4px solid #ccc; }
+        .success { border-color: #4caf50; background: #e8f5e8; }
+        .error { border-color: #f44336; background: #ffeaea; }
+        .warning { border-color: #ff9800; background: #fff3e0; }
+    </style>
+</head>
+<body>
+    <h1>Urban Flood Memory - Debug Check</h1>
+    <div id="debug-container">
+        <p>Checking dependencies...</p>
+    </div>
+
+    <!-- Libraries (same as main app) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        function checkDependency(name, condition, message) {
+            const container = document.getElementById('debug-container');
+            const div = document.createElement('div');
+            div.className = `debug-item ${condition ? 'success' : 'error'}`;
+            div.innerHTML = `<strong>${name}:</strong> ${condition ? '✓ OK' : '✗ FAIL'} - ${message}`;
+            container.appendChild(div);
+        }
+
+        function checkDataFile(filename) {
+            return fetch(`data/${filename}`)
+                .then(response => response.ok)
+                .catch(() => false);
+        }
+
+        document.addEventListener('DOMContentLoaded', async function() {
+            document.getElementById('debug-container').innerHTML = '<h2>Dependencies Check</h2>';
+
+            // Check JavaScript libraries
+            checkDependency('Leaflet', typeof L !== 'undefined', L ? `Version available` : 'Library not loaded');
+            checkDependency('Leaflet.draw', typeof L !== 'undefined' && L.Control && L.Control.Draw, L?.Control?.Draw ? 'Draw controls available' : 'Draw controls not available');
+            checkDependency('Leaflet Geocoder', typeof L !== 'undefined' && L.Control && L.Control.Geocoder, L?.Control?.Geocoder ? 'Geocoder available' : 'Geocoder not available');
+            checkDependency('Turf.js', typeof turf !== 'undefined', turf ? 'Spatial analysis available' : 'Turf.js not loaded');
+            checkDependency('Chart.js', typeof Chart !== 'undefined', Chart ? 'Chart.js available' : 'Chart.js not loaded');
+
+            // Check data files
+            const dataFiles = [
+                'floods_sample.geojson',
+                'neighborhoods_sample.geojson',
+                'infra_hospitals.geojson',
+                'infra_schools.geojson',
+                'infra_roads.geojson',
+                'metadata.json'
+            ];
+
+            const container = document.getElementById('debug-container');
+            const h2 = document.createElement('h2');
+            h2.textContent = 'Data Files Check';
+            container.appendChild(h2);
+
+            for (const file of dataFiles) {
+                try {
+                    const response = await fetch(`data/${file}`);
+                    const isOk = response.ok;
+                    checkDependency(file, isOk, isOk ? 'File accessible' : `HTTP ${response.status}`);
+
+                    if (isOk && file.endsWith('.geojson')) {
+                        try {
+                            const data = await response.json();
+                            checkDependency(`${file} (format)`, data.type === 'FeatureCollection',
+                                data.type === 'FeatureCollection' ? `${data.features?.length || 0} features` : 'Invalid GeoJSON format');
+                        } catch (e) {
+                            checkDependency(`${file} (format)`, false, 'JSON parse error');
+                        }
+                    }
+                } catch (error) {
+                    checkDependency(file, false, `Network error: ${error.message}`);
+                }
+            }
+
+            // Test basic DOM elements
+            const h3 = document.createElement('h2');
+            h3.textContent = 'DOM Elements Check (from main page)';
+            container.appendChild(h3);
+
+            // This won't work from debug page, but shows what to check
+            const expectedElements = ['map', 'sidebar', 'geocoder-container', 'timelineMode', 'monthSlider'];
+            expectedElements.forEach(id => {
+                const exists = document.getElementById(id) !== null;
+                checkDependency(`Element #${id}`, exists, exists ? 'Found' : 'Not found on this debug page');
+            });
+
+            const final = document.createElement('div');
+            final.className = 'debug-item warning';
+            final.innerHTML = '<strong>Next Steps:</strong> If all dependencies and data files show OK, check the main page console (F12) for JavaScript errors during initialization.';
+            container.appendChild(final);
+        });
+    </script>
+</body>
+</html>
