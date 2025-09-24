@@ -3,8 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Urban Flood Memory - Chosica | Ciudades con cicatrices invisibles</title>
-    <meta name="description" content="Visor de inundaciones históricas de Chosica usando tecnología SAR. Monitoreo de huaicos y desbordes del Río Rímac en quebradas durante los últimos 10 años.">
+    <title>HydroSAR Monitor | NASA Space Apps Challenge 2025</title>
+    <meta name="description" content="Advanced SAR-based flood monitoring platform for disaster management and urban resilience. Real-time analysis with temporal gradient visualization.">
+
+    <!-- NASA-style fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -27,11 +32,11 @@
             <div class="header-left">
                 <img src="assets/logo.svg" alt="Urban Flood Memory Logo" class="logo">
                 <div class="header-text">
-                    <h1>Urban Flood Memory - Chosica</h1>
-                    <p class="subtitle">Memoria histórica de inundaciones y huaicos</p>
+                    <h1>HydroSAR Monitor</h1>
+                    <p class="subtitle">Advanced Flood Monitoring Platform</p>
                 </div>
             </div>
-            <button class="demo-button" id="demoBtn">Demo (90s)</button>
+            <!-- <button class="demo-button" id="demoBtn">Demo (90s)</button> -->
         </div>
     </header>
 
@@ -40,7 +45,7 @@
         <!-- Sidebar -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
-                <h3>Controles y Análisis</h3>
+                <h3>Mission Control</h3>
                 <button class="sidebar-toggle" id="sidebarToggle">
                     <span class="hamburger"></span>
                 </button>
@@ -48,40 +53,40 @@
 
             <!-- Search Card -->
             <div class="card">
-                <h4>🔍 Búsqueda</h4>
+                <h4>Location Search</h4>
                 <div class="search-section">
                     <div id="geocoder-container"></div>
                     <button class="btn btn-secondary" id="useLocationBtn" style="display:none;">
-                        Usar esta ubicación
+                        Use This Location
                     </button>
                 </div>
 
                 <div class="divider"></div>
 
                 <div class="neighborhood-search">
-                    <label for="neighborhoodSelect">Buscar por barrio:</label>
+                    <label for="neighborhoodSelect">Search by District:</label>
                     <select id="neighborhoodSelect" class="form-select">
-                        <option value="">Seleccionar barrio...</option>
+                        <option value="">Select district...</option>
                     </select>
                 </div>
             </div>
 
             <!-- Timeline Card -->
             <div class="card">
-                <h4>⏱️ Timeline</h4>
+                <h4>Temporal Analysis</h4>
                 <div class="timeline-controls">
                     <div class="timeline-mode">
                         <label class="switch">
                             <input type="checkbox" id="timelineMode" checked>
                             <span class="slider"></span>
                         </label>
-                        <span class="mode-label">Todos con degradado</span>
+                        <span class="mode-label">Gradient Mode</span>
                     </div>
 
                     <div class="month-slider-container">
-                        <label for="monthSlider">Mes seleccionado:</label>
+                        <label for="monthSlider">Selected Month:</label>
                         <input type="range" id="monthSlider" class="month-slider" min="0" max="0" value="0">
-                        <span class="current-month" id="currentMonthLabel">Cargando...</span>
+                        <span class="current-month" id="currentMonthLabel">Loading...</span>
                     </div>
 
                     <div class="year-chips" id="yearChips"></div>
@@ -90,32 +95,32 @@
 
             <!-- Legend Card -->
             <div class="card">
-                <h4>🎨 Leyenda Temporal</h4>
+                <h4>Temporal Legend</h4>
                 <div class="legend-content" id="legendContent">
-                    <p class="help-text">Opacidad por recencia temporal</p>
+                    <p class="help-text">Opacity indicates temporal recency</p>
                     <div class="legend-items" id="legendItems"></div>
                 </div>
             </div>
 
             <!-- Results Card -->
             <div class="card">
-                <h4>📊 Resultados</h4>
+                <h4>Impact Assessment</h4>
                 <div class="results-content">
                     <div class="result-item">
-                        <span class="result-label">Inundaciones detectadas:</span>
-                        <span class="result-value clickable" id="floodCount" title="Click para resaltar en el mapa">0</span>
+                        <span class="result-label">Flood Events Detected:</span>
+                        <span class="result-value clickable" id="floodCount" title="Click to highlight on map">0</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label">Hospitales afectados:</span>
-                        <span class="result-value clickable" id="hospitalCount" title="Click para resaltar hospitales afectados">0</span>
+                        <span class="result-label">Hospitals Affected:</span>
+                        <span class="result-value clickable" id="hospitalCount" title="Click to highlight affected hospitals">0</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label">Colegios afectados:</span>
-                        <span class="result-value clickable" id="schoolCount" title="Click para resaltar colegios afectados">0</span>
+                        <span class="result-label">Schools Affected:</span>
+                        <span class="result-value clickable" id="schoolCount" title="Click to highlight affected schools">0</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label">Carreteras afectadas:</span>
-                        <span class="result-value clickable" id="roadCount" title="Click para resaltar carreteras afectadas">0</span>
+                        <span class="result-label">Roads Affected:</span>
+                        <span class="result-value clickable" id="roadCount" title="Click to highlight affected roads">0</span>
                     </div>
 
                     <div class="chart-container">
@@ -124,13 +129,13 @@
                 </div>
             </div>
 
-            <!-- Story Card -->
+            <!-- Analytics Card -->
             <div class="card">
-                <h4>💡 Historia</h4>
+                <h4>Historical Analysis</h4>
                 <div class="story-content">
-                    <p>¿Cuántas veces se inundó tu barrio en 10 años?</p>
+                    <p>District flood frequency analysis over time period</p>
                     <div class="top-neighborhoods" id="topNeighborhoods">
-                        <h5>Top 5 barrios más afectados:</h5>
+                        <h5>Most Affected Areas:</h5>
                         <ol id="topList"></ol>
                     </div>
                 </div>
@@ -141,7 +146,7 @@
         <main class="map-container">
             <div id="map"></div>
             <div class="map-controls">
-                <button class="btn btn-secondary" id="resetAllBtn">Resetear Todo</button>
+                <button class="btn btn-secondary" id="resetAllBtn">Reset View</button>
             </div>
         </main>
     </div>
@@ -150,12 +155,12 @@
     <div class="modal" id="demoModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h3>Demo Script (90 segundos)</h3>
+                <h3>Mission Demo (90 seconds)</h3>
                 <button class="modal-close" id="demoModalClose">&times;</button>
             </div>
             <div class="modal-body">
                 <div class="demo-script">
-                    <h4>🎯 Guión para demostración</h4>
+                    <h4>Demo Protocol</h4>
                     <ol class="demo-steps">
                         <li><strong>Búsqueda por dirección</strong> - Buscar "Plaza de Armas" → centrar mapa</li>
                         <li><strong>Crear AOI</strong> - Click "Usar esta ubicación" → genera buffer de 500m automáticamente</li>
