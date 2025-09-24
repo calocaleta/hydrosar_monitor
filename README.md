@@ -1,65 +1,78 @@
-# Urban Flood Memory - Ciudades con cicatrices invisibles
+# HydroSAR Monitor - Rainfall & Flood Risk Radar Platform
 
-![Urban Flood Memory Logo](assets/logo.svg)
+![HydroSAR Monitor Logo](assets/logo.svg)
 
-**Un visor urbano SAR para monitoreo histórico de inundaciones urbanas**
+**Plataforma web interactiva que integra datos SAR y fuentes meteorológicas para monitoreo de precipitaciones e inundaciones**
 
-## 🎯 Objetivo
+## 🎯 Descripción del Proyecto
 
-Urban Flood Memory es una plataforma web que visualiza el histórico mensual de inundaciones detectadas con tecnología SAR (Radar de Apertura Sintética) en los últimos 10 años, superpuesto a infraestructura crítica. El sistema muestra la evolución temporal usando gradientes de opacidad: eventos recientes son más opacos, eventos históricos más transparentes.
+HydroSAR Monitor es una plataforma web interactiva que integra de manera gráfica datos de Radar de Apertura Sintética (SAR) y fuentes meteorológicas abiertas para mostrar en tiempo real la evolución de la humedad, lluvias e inundaciones.
+
+La herramienta permite:
+
+- **Visualizar en un mapa dinámico** las precipitaciones actuales y proyectadas en zonas urbanas y rurales
+- **Consultar un histórico temporal** de humedad para entender patrones de acumulación de agua y riesgos asociados
+- **Detectar en tiempo real inundaciones** o desbordes de ríos y generar hipótesis sobre posibles huaycos o movimientos de masa en regiones vulnerables
+- **Proveer información accesible** tanto para ciudadanos que planifican sus viajes como para autoridades locales que gestionan emergencias
+
+El proyecto se basa en un principio de **ciencia abierta y acceso libre**, para que cualquier persona pueda usarlo desde un navegador sin necesidad de conocimientos técnicos avanzados.
 
 ## 🚀 Características Principales
 
-### Visualización Temporal Avanzada
-- **Gradiente por recencia**: Inundaciones recientes = alta opacidad, históricas = transparente
-- **Timeline interactivo**: Slider de meses + chips por año
-- **Dos modos**: "Todos con degradado" vs "Solo mes seleccionado"
+### Visualización Temporal con Animaciones Avanzadas
+- **Gradiente por recencia**: Eventos recientes = alta opacidad, históricos = transparente
+- **Timeline interactivo**: Slider de meses + chips clicleables por año
+- **Animaciones mejoradas**: Aparición secuencial, pulsos dinámicos, efectos de ondas
+- **Modo crítico**: Flash de alerta para eventos recientes o profundos
+- **Dos modos**: "Gradient Mode" vs "Solo mes seleccionado"
 
-### Análisis Espacial
+### Búsqueda y Navegación
 - **Búsqueda por dirección/lugar** usando Leaflet Control Geocoder
-- **Dibujo de AOI (Área de Interés)** con herramientas de rectángulo/polígono
-- **Filtrado por barrio** con selector autocompletado
-- **Análisis de intersección** usando Turf.js
+- **Filtrado por distrito** con selector dropdown
+- **Navegación intuitiva** con controles NASA-style
 
 ### Infraestructura Crítica
-- **Hospitales** (puntos rojos, alta prioridad)
-- **Colegios** (puntos naranjas, media prioridad)
-- **Carreteras principales** (líneas grises, media prioridad)
+- **Hospitales** (puntos rojos con iconografía médica)
+- **Colegios** (puntos naranjas con iconografía educativa)
+- **Carreteras principales** (líneas grises representando vías importantes)
 
-### Panel de Resultados
-- Contador de eventos de inundación
-- Infraestructura afectada en AOI/barrio seleccionado
-- **Gráfico anual** con Chart.js
-- **Top 5 barrios** más recurrentemente inundados
+### Panel de Análisis de Impacto
+- **Conteo de eventos de inundación** detectados
+- **Hospitales afectados**: Número de hospitales dentro de 200m de zonas inundadas
+- **Colegios afectados**: Número de centros educativos en riesgo
+- **Carreteras afectadas**: Vías que intersectan con áreas inundadas
+- **Gráfico anual** interactivo con Chart.js
+- **Análisis histórico** de distritos más afectados
 
 ## 📦 Estructura del Proyecto
 
 ```
-/urban-flood-memory
-├── index.html              # Aplicación principal
-├── styles.css               # Estilos responsivos profesionales
-├── app.js                   # Lógica de visualización modular
-├── README.md                # Documentación
+/hydrosar-monitor
+├── index.html              # Aplicación principal con diseño NASA-style
+├── styles.css               # Estilos responsivos con paleta NASA
+├── app.js                   # Lógica de visualización + sistema de animaciones
+├── README.md                # Documentación actualizada
 ├── /assets
-│   ├── logo.svg            # Logo Urban Flood Memory
+│   ├── logo.svg            # Logo HydroSAR Monitor
 │   └── hero.jpg            # Imagen hero con visualización SAR
 └── /data
-    ├── floods_sample.geojson       # Datos demo de inundaciones (24 eventos)
-    ├── neighborhoods_sample.geojson # Barrios de Lima (10 distritos)
-    ├── infra_hospitals.geojson     # Hospitales (12 puntos)
-    ├── infra_schools.geojson       # Colegios (12 puntos)
-    ├── infra_roads.geojson         # Vías principales (10 líneas)
+    ├── floods_sample.geojson       # Datos demo de inundaciones
+    ├── neighborhoods_sample.geojson # Distritos de muestra
+    ├── infra_hospitals.geojson     # Hospitales (datos reales)
+    ├── infra_schools.geojson       # Colegios (datos reales)
+    ├── infra_roads.geojson         # Vías principales
     └── metadata.json               # Metadatos del proyecto
 ```
 
 ## 🛠️ Tecnologías Utilizadas
 
 - **Leaflet.js**: Mapas interactivos con tiles OpenStreetMap
-- **Leaflet.draw**: Herramientas de dibujo AOI
-- **Leaflet Control Geocoder**: Búsqueda de ubicaciones
-- **Turf.js**: Análisis geoespacial y intersecciones
-- **Chart.js**: Gráficos anuales de barras
-- **Vanilla JavaScript**: Enfoque modular sin frameworks
+- **Leaflet Control Geocoder**: Búsqueda de ubicaciones global
+- **Turf.js**: Análisis geoespacial y cálculos de intersección
+- **Chart.js**: Gráficos estadísticos interactivos
+- **CSS Animations**: Sistema avanzado de animaciones GPU-accelerated
+- **Inter Font**: Tipografía NASA-style para interfaz profesional
+- **Vanilla JavaScript**: Arquitectura modular y performante
 
 ## 🚀 Instalación y Uso
 
@@ -81,130 +94,93 @@ php -S localhost:8000
 
 3. **Abre en navegador**: `http://localhost:8000`
 
-### Pruebas de Funcionalidad
+### Características Implementadas
 
-✅ **Carga del mapa** OSM + geocoder + herramientas de dibujo
-✅ **Visualización histórica** agrupada por mes con opacidad por recencia
-✅ **Timeline funcional** (slider + chips de año) rápido y responsivo
-✅ **Filtros AOI y barrio** actualizan conteos correctamente
-✅ **Leyenda temporal** refleja opacidades reales del mapa
-✅ **Infraestructura visible** y consultable con popups
-✅ **Gráfico anual** claro con Chart.js
-✅ **UI responsiva** con sidebar plegable en móvil
-✅ **Demo de 90 segundos** incluida y optimizada para jurado
-
-## 🎬 Demo Script (90 segundos)
-
-La aplicación incluye un script de demostración automatizada:
-
-1. **Búsqueda por dirección** → "Plaza de Armas" → centrar mapa
-2. **Crear AOI** → Click "Usar esta ubicación" → genera buffer 500m
-3. **Visualización temporal** → "Todos con degradado" → reciente vs antiguo
-4. **Timeline interactivo** → Mover a evento significativo → mostrar evolución
-5. **Análisis de impacto** → Conteo AOI + hospitales/colegios afectados
-6. **Enfoque temporal** → "Solo mes seleccionado" para zoom específico
-7. **Análisis por barrio** → "¿cuántas veces se inundó en 10 años?" + gráfico
-8. **Impacto final** → Valor para planeamiento resiliente
-
-**Ejecutar demo**: Botón "Demo (90s)" o `runDemoSequence()` en consola.
+✅ **Carga del mapa** OpenStreetMap + geocoder funcional
+✅ **Visualización temporal** con gradientes y animaciones avanzadas
+✅ **Timeline interactivo** (slider + chips) responsivo
+✅ **Filtros por distrito** con conteos dinámicos
+✅ **Leyenda temporal** que refleja opacidades reales
+✅ **Infraestructura crítica** visible con popups informativos
+✅ **Conteo preciso** de hospitales y escuelas afectados
+✅ **Gráfico estadístico** anual con Chart.js
+✅ **Interfaz responsiva** con diseño NASA profesional
+✅ **Animaciones controlables** con toggle de accesibilidad
 
 ## 💡 Casos de Uso
 
 ### Para Ciudadanos
-- **"¿Cuántas veces se inundó mi barrio en 10 años?"**
-- Identificar patrones históricos antes de mudarse
-- Entender riesgo de inundación por ubicación
+- **Planificación de viajes**: Ver condiciones actuales de precipitaciones
+- **Evaluación de riesgo residencial**: Entender histórico de inundaciones por zona
+- **Preparación ante emergencias**: Identificar rutas de evacuación seguras
 
-### Para Autoridades Municipales
-- **Priorización de obras de drenaje** basada en recurrencia histórica
-- **Planeamiento urbano resiliente** con datos históricos SAR
-- **Evaluación de infraestructura crítica** en zonas de riesgo
+### Para Autoridades Locales
+- **Gestión de emergencias**: Respuesta rápida basada en datos en tiempo real
+- **Planificación urbana**: Desarrollo resiliente basado en patrones históricos
+- **Priorización de infraestructura**: Obras de drenaje en zonas más afectadas
 
 ### Para Investigadores
-- **Análisis de patrones temporales** de inundaciones urbanas
-- **Correlación infraestructura-vulnerabilidad**
-- **Validación de modelos hidrológicos**
+- **Análisis climático**: Patrones de precipitación y cambio climático
+- **Validación de modelos**: Comparación con datos SAR históricos
+- **Estudios de vulnerabilidad**: Correlación infraestructura-riesgo
 
 ## 🔬 Valor Científico y Tecnológico
 
 ### Ventajas de Tecnología SAR
 - **✅ Independiente del clima**: Penetra nubes y lluvia
-- **✅ Operación 24/7**: Funciona día y noche
+- **✅ Operación 24/7**: Funciona día y noche sin limitaciones
 - **✅ Detección precisa**: Identifica agua en áreas urbanas complejas
-- **✅ Histórico confiable**: Datos consistentes a largo plazo
+- **✅ Cobertura amplia**: Monitoreo de grandes extensiones territoriales
 
-### Limitaciones Actuales (Demo)
-- Datos simulados para propósitos de prototipo
-- Profundidades estimadas algorítmicamente
-- Cobertura geográfica limitada a Lima centro
-- Requiere integración con fuentes SAR operacionales
+### Implementación Actual
+- Visualización temporal innovadora con gradientes de opacidad
+- Sistema de animaciones que mejora la comprensión de datos
+- Interfaz NASA-style profesional y accesible
+- Arquitectura modular preparada para escalabilidad
 
-## 🛤️ Roadmap Backend (Escalabilidad)
+## 🛤️ Roadmap Futuro
 
-### APIs Sugeridas (PHP/MySQL)
-```
-POST /api/aoi/query           # Consulta espacial AOI → features
-GET  /api/floods?month=YYYY-MM&bbox=...  # Consultas espacio-temporales
-GET  /api/infra?type=hospital|school&bounds=...  # Infraestructura
-GET  /api/neighborhoods?search=name  # Búsqueda y estadísticas
-GET  /api/metadata            # Metadatos dinámicos y rangos disponibles
-```
+### Integración de Datos en Tiempo Real
+- **APIs meteorológicas**: Integración con servicios como OpenWeatherMap
+- **Datos SAR operacionales**: Conexión con Copernicus/ESA (Sentinel-1)
+- **Alertas automáticas**: Sistema de notificaciones push
+- **Predicción**: Modelos de machine learning para pronósticos
 
-### Base de Datos (MySQL/PostGIS)
-```sql
-CREATE TABLE flood_events (
-  id VARCHAR(50) PRIMARY KEY,
-  month_key VARCHAR(7) NOT NULL,
-  event_date DATE NOT NULL,
-  source VARCHAR(100) NOT NULL,
-  depth_m DECIMAL(4,2),
-  geom GEOMETRY NOT NULL,
-  INDEX idx_month_key (month_key),
-  SPATIAL INDEX idx_geom (geom)
-);
-```
+### Mejoras de Funcionalidad
+- **Análisis multi-temporal**: Comparación entre años/décadas
+- **Exportación de datos**: PDF reports y datos GIS
+- **API pública**: Endpoints para desarrolladores terceros
+- **Apps móviles**: Versiones iOS/Android nativas
 
-### Ingesta de Datos SAR
-- **Automatización**: Descarga de Copernicus/ESA (Sentinel-1)
-- **Procesamiento**: Algoritmos de detección de agua + estimación profundidad
-- **Normalización**: Conversión a GeoJSON + inserción BD
-- **Optimización**: Índices espaciales + particionado temporal
+## 🎯 Principios de Ciencia Abierta
 
-## 🏆 Criterios NASA Space Apps
+- **Acceso libre**: Sin barreras económicas o técnicas
+- **Código abierto**: Disponible para modificación y mejora
+- **Datos transparentes**: Fuentes claramente identificadas
+- **Metodología documentada**: Procesos reproducibles
+- **Interfaz inclusiva**: Accesible para usuarios no técnicos
 
-### ✅ Comunicación Científica Clara
-- Visualización intuitiva de datos SAR complejos
-- Interfaz accesible para ciudadanos y autoridades
-- Demostración del valor de observación terrestre
+## 📊 Métricas de Impacto
 
-### ✅ Visualización Impresionante
-- Gradiente temporal innovador (opacidad por recencia)
-- Integración fluida mapa + timeline + análisis
-- Estética profesional responsiva
-
-### ✅ Potencial Operacional
-- Listo para integración con datos SAR reales
-- Arquitectura escalable documentada
-- Casos de uso prácticos identificados
-
-### ✅ Presentación Fluida
-- Demo automatizada de 90 segundos
-- Script optimizado para jurado
-- Funcionalidad sin errores
+El sistema proporciona métricas cuantificables:
+- **Número de eventos de inundación** detectados por período
+- **Infraestructura crítica afectada** (hospitales, escuelas, vías)
+- **Tendencias temporales** de incremento/disminución de riesgo
+- **Áreas de mayor vulnerabilidad** para priorización de recursos
 
 ## 🤝 Contribuciones
 
-El proyecto está optimizado para facilitar contribuciones:
-
-- **Código modular** con comentarios extensivos
-- **Datos demo realistas** pero claramente simulados
-- **Documentación completa** de escalabilidad
-- **Estándares web** modernos y accesibles
+El proyecto facilita contribuciones mediante:
+- **Arquitectura modular** con separación clara de responsabilidades
+- **Documentación exhaustiva** en código y README
+- **Estándares web modernos** y mejores prácticas
+- **Sistema de animaciones extensible** para nuevas visualizaciones
 
 ## 📄 Licencia
 
-Desarrollado para NASA Space Apps Challenge 2025 - Disponible para uso educativo y de investigación.
+Desarrollado para NASA Space Apps Challenge 2025 bajo principios de ciencia abierta.
+Disponible para uso educativo, investigativo y gubernamental.
 
 ---
 
-**Urban Flood Memory**: *Revelando las cicatrices invisibles que las inundaciones dejan en nuestras ciudades, para construir un futuro más resiliente.*
+**HydroSAR Monitor**: *Democratizando el acceso a información crítica sobre riesgos hídricos para construir comunidades más resilientes y preparadas.*

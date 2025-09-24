@@ -1,8 +1,9 @@
 /**
- * Urban Flood Memory - SAR Flood Monitoring Platform
+ * HydroSAR Monitor - Rainfall & Flood Risk Radar Platform
  *
- * A comprehensive web-based application for visualizing historical flood data
- * detected through SAR (Synthetic Aperture Radar) technology over the last 10 years.
+ * Plataforma web interactiva que integra datos de Radar de Apertura Sintética (SAR)
+ * y fuentes meteorológicas abiertas para mostrar en tiempo real la evolución de
+ * la humedad, lluvias e inundaciones.
  *
  * ROADMAP FOR BACKEND INTEGRATION:
  *
@@ -1294,12 +1295,9 @@ function computeAndDisplayStats() {
     // Count flood events
     document.getElementById('floodCount').textContent = activeFeatures.length;
 
-    // Count affected infrastructure
-    if (AppState.currentAOI || AppState.currentNeighborhood) {
-        const aoiGeometry = AppState.currentAOI || AppState.currentNeighborhood.geometry;
-
-        // Count hospitals within 200m of flood areas
-        let hospitalCount = 0;
+    // Count hospitals within 200m of flood areas
+    let hospitalCount = 0;
+    if (AppState.hospitalData && AppState.hospitalData.features) {
         AppState.hospitalData.features.forEach(hospital => {
             const isAffected = activeFeatures.some(flood => {
                 try {
@@ -1315,9 +1313,11 @@ function computeAndDisplayStats() {
             });
             if (isAffected) hospitalCount++;
         });
+    }
 
-        // Count schools within 200m of flood areas
-        let schoolCount = 0;
+    // Count schools within 200m of flood areas
+    let schoolCount = 0;
+    if (AppState.schoolData && AppState.schoolData.features) {
         AppState.schoolData.features.forEach(school => {
             const isAffected = activeFeatures.some(flood => {
                 try {
@@ -1333,9 +1333,11 @@ function computeAndDisplayStats() {
             });
             if (isAffected) schoolCount++;
         });
+    }
 
-        // Count roads that intersect flood areas
-        let roadCount = 0;
+    // Count roads that intersect flood areas
+    let roadCount = 0;
+    if (AppState.roadData && AppState.roadData.features) {
         AppState.roadData.features.forEach(road => {
             const isAffected = activeFeatures.some(flood => {
                 try {
@@ -1346,16 +1348,11 @@ function computeAndDisplayStats() {
             });
             if (isAffected) roadCount++;
         });
-
-        document.getElementById('hospitalCount').textContent = hospitalCount;
-        document.getElementById('schoolCount').textContent = schoolCount;
-        document.getElementById('roadCount').textContent = roadCount;
-
-    } else {
-        document.getElementById('hospitalCount').textContent = '0';
-        document.getElementById('schoolCount').textContent = '0';
-        document.getElementById('roadCount').textContent = '0';
     }
+
+    document.getElementById('hospitalCount').textContent = hospitalCount;
+    document.getElementById('schoolCount').textContent = schoolCount;
+    document.getElementById('roadCount').textContent = roadCount;
 
     // Update yearly chart
     updateYearlyChart(activeFeatures);
