@@ -1,6 +1,7 @@
 # HydroSAR Monitor - Rainfall & Flood Risk Radar Platform
 
-![HydroSAR Monitor Logo](assets/logo.svg)
+<img width="1477" height="1262" alt="image" src="https://github.com/user-attachments/assets/9c874afb-fc72-47f1-9378-b2724216f742" />
+
 
 **Plataforma web interactiva que integra datos SAR y fuentes meteorológicas para monitoreo de precipitaciones e inundaciones**
 
